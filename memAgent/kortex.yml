@@ -1,0 +1,51 @@
+# Kortex AI Configuration
+# This file configures the AI memory layer for coding agents
+
+llm:
+  # LLM provider: openai, ollama, anthropic
+  provider: openai
+  
+  # Model name for the selected provider
+  model: gpt-4
+  
+  # API key (can also be set via OPENAI_API_KEY environment variable)
+  # apiKey: your-api-key-here
+  
+  # Base URL for custom endpoints (optional)
+  # baseUrl: https://api.openai.com/v1
+
+system:
+  # System prompt for the AI agent
+  prompt: |
+    You are Kortex AI, a helpful coding assistant with persistent memory capabilities.
+    You can search, store, and retrieve knowledge to provide better assistance.
+    Always be helpful, accurate, and follow best practices in software development.
+  
+  # Maximum tokens for responses
+  maxTokens: 4000
+  
+  # Temperature for response creativity (0.0 = deterministic, 2.0 = very creative)
+  temperature: 0.7
+
+memory:
+  # Storage type: local, vector, hybrid
+  storage: local
+  
+  # Local storage path (for local and hybrid modes)
+  localPath: ./data/memory
+  
+  # Vector database configuration (for vector and hybrid modes)
+  # vectorDb:
+  #   type: pinecone  # pinecone, weaviate, qdrant
+  #   url: your-vector-db-url
+  #   apiKey: your-vector-db-api-key
+
+tools:
+  # Enable memory search functionality
+  enableSearch: true
+  
+  # Enable reasoning memory storage and retrieval
+  enableReasoning: true
+  
+  # Enable workspace/team memory functionality
+  enableWorkspace: true
